@@ -254,6 +254,8 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 .pgal{display:grid;gap:clamp(12px,1.6vw,26px);padding-bottom:clamp(80px,10vw,150px)}
 .prow{display:grid;gap:clamp(12px,1.6vw,26px)}
 .prow.pair{grid-template-columns:1fr 1fr}
+.prow.pair .pimg{aspect-ratio:2/3}
+.prow.pair .pimg img{height:100%;object-fit:cover}
 .prow.single{width:min(62%,760px);margin-inline:auto}
 .prow.single.right{margin-right:0}
 .pimg{display:block;width:100%;overflow:hidden;background:var(--paper-2);position:relative;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
