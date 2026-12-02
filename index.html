@@ -1014,11 +1014,27 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
   /* work hover preview */
   if (fine) {
     const px = gsap.quickTo(preview, 'x', { duration: .7, ease: 'power3' }), py = gsap.quickTo(preview, 'y', { duration: .7, ease: 'power3' });
-    addEventListener('mousemove', e => { px(e.clientX); py(e.clientY); });
-    $$('.work-row').forEach(r => {
-      r.addEventListener('mouseenter', () => { $$('img', preview).forEach(im => im.classList.toggle('is-on', im.dataset.i === r.dataset.i)); gsap.to(preview, { opacity: 1, scale: 1, rotate: gsap.utils.random(-4, 4), duration: .7, ease: 'expo.out' }); });
-      r.addEventListener('mouseleave', () => gsap.to(preview, { opacity: 0, scale: .6, duration: .5, ease: 'expo.out' }));
-    });
+    /* The preview follows the row under the pointer, re-checked on move AND scroll,
+       so it never stays stuck when the list scrolls away under a still mouse. */
+    let mX = -1, mY = -1, cur = null;
+    const hidePrev = () => { if (!cur) return; cur = null; gsap.to(preview, { opacity: 0, scale: .6, duration: .4, ease: 'expo.out', overwrite: 'auto' }); };
+    const syncPrev = () => {
+      const el = mX < 0 ? null : document.elementFromPoint(mX, mY);
+      const r = el && el.closest('.work-row');
+      if (!r) return hidePrev();
+      if (r === cur) return;
+      cur = r;
+      $$('img', preview).forEach(im => im.classList.toggle('is-on', im.dataset.i === r.dataset.i));
+      gsap.to(preview, { opacity: 1, scale: 1, rotate: gsap.utils.random(-4, 4), duration: .7, ease: 'expo.out', overwrite: 'auto' });
+    };
+    addEventListener('mousemove', e => { mX = e.clientX; mY = e.clientY; px(mX); py(mY); syncPrev(); }, { passive: true });
+    addEventListener('scroll', syncPrev, { passive: true });
+    addEventListener('wheel', () => requestAnimationFrame(syncPrev), { passive: true });
+    gsap.ticker.add(() => { if (cur) syncPrev(); });
+    document.documentElement.addEventListener('mouseleave', () => { mX = -1; hidePrev(); });
+    addEventListener('blur', hidePrev);
+    addEventListener('hashchange', hidePrev);
+    addEventListener('click', () => setTimeout(syncPrev, 60), true);
   }
 
   /* cursor + magnetic */
