@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NAD Project House</title>
+<meta name="description" content="NAD is a real estate project house in Riyadh. We read, frame and present projects so their value becomes visible.">
+<meta name="theme-color" content="#15110E">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nad-sa.github.io/">
+<meta property="og:title" content="NAD Project House">
+<meta property="og:description" content="We read, frame and present projects so their value becomes visible.">
+<meta property="og:image" content="https://nad-sa.github.io/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..700;1,6..72,200..600&family=Manrope:wght@300..600&family=Noto+Naskh+Arabic:wght@400&display=swap">
+<style>
+/* Layout: an editorial journal that moves like a film. Warm paper pages, umber chapters, night photography. */
+:root{
+  --paper:#E9E6E1; --paper-2:#DCD7CF; --ink:#2A2623; --ink-soft:#5F5852; --stone:#9C948B;
+  --umber:#A47D60; --umber-deep:#7A5A44; --sand:#E4D1B4; --gold:#FFE49F;
+  --night:#15110E; --night-2:#211A16; --white:#FFFFFF;
+  --line:rgba(42,38,35,.16); --line-light:rgba(255,255,255,.18);
+  --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--night)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+::selection{background:var(--umber);color:var(--white)}
+:focus-visible{outline:1px solid var(--umber);outline-offset:4px}
+
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px),5vw);padding-right:max(16px,env(safe-area-inset-right,0px),5vw)}
+.eyebrow{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--stone)}
+.serif{font-family:var(--serif)}
+.h-display{font-family:var(--serif);font-weight:250;font-size:clamp(48px,8.6vw,156px);line-height:.92;letter-spacing:-.02em;font-optical-sizing:auto}
+.h2{font-family:var(--serif);font-weight:250;font-size:clamp(40px,5.4vw,96px);line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+.h2 b,.h-display b{font-weight:560}
+.h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.3vw,38px);line-height:1.1}
+.lede{font-size:clamp(16px,1.15vw,18px);color:var(--ink-soft);max-width:38ch}
+.line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.line-in{display:block}
+.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px;color:var(--white);mix-blend-mode:difference;transition:transform .7s var(--ease)}
+.nav.is-hidden{transform:translateY(-120%)}
+.logo svg{width:92px;height:auto;display:block}
+.logo path{fill:currentColor}
+.nav-links{display:flex;gap:34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-right{display:flex;align-items:center;gap:22px}
+.menu-btn{width:44px;height:44px;display:grid;place-items:center}
+.menu-btn span{display:block;width:26px;height:1px;background:currentColor;transition:transform .6s var(--ease)}
+.menu-btn span+span{margin-top:-30px}
+.menu-btn i{display:grid;gap:7px}
+.menu-btn i span{margin:0}
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:2px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);z-index:61}
+
+/* ---------- menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:70;background:var(--umber-deep);color:var(--white);display:grid;grid-template-columns:1.2fr 1fr;
+  clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease);visibility:hidden}
+.menu.is-open{clip-path:inset(0 0 0 0);visibility:visible}
+.menu-list{display:flex;flex-direction:column;justify-content:center;gap:4px;padding-block:120px 60px}
+.menu-list a{font-family:var(--serif);font-weight:250;font-size:clamp(44px,6.4vw,104px);line-height:1.02;display:flex;align-items:baseline;gap:18px;transition:color .4s,transform .7s var(--ease)}
+.menu-list a small{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sand)}
+.menu-list a:hover{color:var(--gold);transform:translateX(18px)}
+.menu-media{position:relative;overflow:hidden}
+.menu-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.menu-media img.is-on{opacity:1;transform:scale(1)}
+.menu-foot{position:absolute;left:0;right:0;bottom:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--sand)}
+.menu-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);right:max(16px,env(safe-area-inset-right,0px),5vw);font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:12px 0;z-index:2}
+
+/* ---------- cursor ---------- */
+.cursor,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:100;border-radius:50%;transform:translate(-50%,-50%)}
+.cursor{width:6px;height:6px;background:var(--white);mix-blend-mode:difference}
+.cursor-ring{width:42px;height:42px;border:1px solid rgba(255,255,255,.7);mix-blend-mode:difference;display:grid;place-items:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);transition:width .5s var(--ease),height .5s var(--ease),background .4s,border-color .4s}
+.cursor-ring.is-link{width:72px;height:72px}
+.cursor-ring.is-view{width:104px;height:104px;background:var(--gold);border-color:var(--gold);mix-blend-mode:normal;color:var(--night)}
+.cursor-ring span{opacity:0;transition:opacity .3s}
+.cursor-ring.is-view span{opacity:1}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+@media (pointer:coarse){.cursor,.cursor-ring{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 26px;border:1px solid currentColor;border-radius:999px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .6s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover{color:var(--night);border-color:var(--gold)}
+.btn:hover::before{transform:translateY(0)}
+.btn svg{width:14px;height:14px}
+.btn-solid{background:var(--ink);color:var(--white);border-color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;max-height:1200px;overflow:hidden;color:var(--white);background:var(--night)}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:115%;object-fit:cover;object-position:50% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,14,.45) 0%,rgba(21,17,14,0) 30%,rgba(21,17,14,.15) 55%,rgba(21,17,14,.78) 100%)}
+.hero-inner{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr auto;padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}
+.hero-meta{align-self:start;margin-top:clamp(110px,16vh,170px);display:flex;justify-content:space-between;gap:24px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.hero-bottom{display:grid;grid-template-columns:1fr minmax(0,340px);gap:48px;align-items:end}
+.hero h1 i{font-style:italic;font-weight:250;color:var(--gold)}
+.hero-side{display:grid;gap:26px;padding-bottom:12px}
+.hero-side p{font-size:15px;color:rgba(255,255,255,.82);margin:0}
+.scroll-cue{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.scroll-cue b{position:relative;width:1px;height:46px;background:rgba(255,255,255,.3);overflow:hidden}
+.scroll-cue b::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--white);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--night);color:var(--paper);padding-block:26px;overflow:hidden;border-top:1px solid var(--line-light)}
+.marquee-inner{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee-inner span{font-family:var(--serif);font-style:italic;font-weight:250;font-size:clamp(30px,3.6vw,58px);white-space:nowrap;padding-right:.9em;display:flex;align-items:center;gap:.9em}
+.marquee-inner span::after{content:"";width:.28em;height:.28em;border-radius:50%;background:var(--gold);display:block}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- manifesto ---------- */
+.section{padding-block:clamp(96px,14vw,200px)}
+.manifesto-text{font-family:var(--serif);font-weight:250;font-size:clamp(30px,4.3vw,72px);line-height:1.08;letter-spacing:-.01em;max-width:20ch;margin:28px 0 0;text-wrap:pretty}
+.manifesto-text .w{transition:none}
+.manifesto-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);margin-top:clamp(72px,10vw,150px);align-items:start}
+.img-frame{position:relative;overflow:hidden;background:var(--paper-2)}
+.img-frame img{width:100%;height:100%;object-fit:cover}
+.frame-tall{aspect-ratio:4/5}
+.frame-caption{margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.beliefs{display:grid;gap:0}
+.belief{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;padding-block:34px;border-top:1px solid var(--line)}
+.belief:last-child{border-bottom:1px solid var(--line)}
+.belief .num{font-family:var(--serif);font-weight:250;font-size:44px;line-height:1;color:var(--umber)}
+.belief h3{margin:0 0 8px;font-family:var(--serif);font-weight:500;font-size:clamp(22px,1.8vw,28px);line-height:1.2}
+.belief p{margin:0;color:var(--ink-soft);max-width:44ch}
+.intro-body{margin-top:36px;max-width:52ch;color:var(--ink-soft)}
+
+/* ---------- capabilities (horizontal) ---------- */
+.caps{background:var(--paper-2);position:relative;padding-block:clamp(80px,9vw,120px)}
+.caps-scroller{overflow-x:auto;scrollbar-width:none}
+.caps-scroller::-webkit-scrollbar{display:none}
+.caps.is-pinned .caps-scroller{overflow:visible}
+.caps-track{display:flex;gap:clamp(32px,5vw,90px);width:max-content;align-items:stretch}
+.cap-intro{width:min(34vw,460px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.cap{width:min(72vw,1080px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,3.5vw,60px);align-items:end}
+.cap .img-frame{height:min(68vh,640px)}
+.cap .img-frame img{width:118%;max-width:none;margin-left:-9%}
+.cap-num{font-family:var(--serif);font-style:italic;font-weight:200;font-size:clamp(80px,9vw,150px);line-height:.8;color:var(--umber)}
+.cap h3{margin:28px 0 18px}
+.cap h3 b{font-weight:560}
+.cap p{margin:0;color:var(--ink-soft);max-width:40ch}
+.cap .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.cap .tags span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink-soft)}
+.caps-bar{margin-top:56px;height:1px;background:var(--line);position:relative}
+.caps-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.caps-hint{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
+
+/* ---------- method ---------- */
+.method{background:var(--umber);color:var(--white);position:relative;overflow:hidden}
+.method::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,rgba(255,228,159,.12),transparent 60%),radial-gradient(90% 70% at 0% 100%,rgba(60,40,28,.35),transparent 60%);pointer-events:none}
+.method-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;position:relative}
+.method-head .eyebrow{color:var(--sand)}
+.method-head p{max-width:30ch;color:var(--sand);font-family:var(--serif);font-size:20px;line-height:1.35;margin:0}
+.method-head p b{color:var(--white);font-weight:500}
+.method-body{position:relative;margin-top:clamp(60px,8vw,120px)}
+.method-path{position:absolute;inset:-40px -6vw;width:calc(100% + 12vw);height:calc(100% + 80px);pointer-events:none}
+.method-path path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(56px,7vw,110px) clamp(32px,5vw,90px);position:relative}
+.step:nth-child(3n+2){margin-top:110px}
+.step:nth-child(3n+3){margin-top:220px}
+.step-top{display:flex;align-items:baseline;gap:16px}
+.step-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(255,228,159,.18);flex:none;transform:translateY(-14px)}
+.step-num{font-family:var(--serif);font-style:italic;font-weight:250;font-size:clamp(52px,5vw,78px);line-height:1;color:var(--gold)}
+.step h3{font-family:var(--serif);font-weight:250;font-size:clamp(30px,2.8vw,44px);line-height:1;margin:0}
+.step p{margin:18px 0 0;color:var(--sand);max-width:32ch;font-size:15px}
+.method-foot{margin-top:clamp(80px,9vw,140px);padding-top:36px;border-top:1px solid var(--line-light);font-family:var(--serif);font-weight:250;font-size:clamp(22px,2.2vw,34px);line-height:1.3;max-width:34ch;position:relative}
+
+/* ---------- journal ---------- */
+.journal{position:relative;min-height:min(120vh,1100px);color:var(--white);overflow:hidden;display:flex;align-items:center;background:var(--night)}
+.journal-media{position:absolute;inset:-8% 0}
+.journal-media img{width:100%;height:100%;object-fit:cover}
+.journal::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,14,.78) 0%,rgba(21,17,14,.42) 55%,rgba(21,17,14,.62) 100%)}
+.journal-inner{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:60px;align-items:end;padding-block:140px}
+.journal .eyebrow{color:rgba(255,255,255,.75)}
+.journal h2{margin:24px 0 0}
+.journal h2 b{font-weight:560}
+.journal-quote{font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.35;color:var(--gold);margin:0 0 26px;font-weight:300}
+.journal-copy p{color:rgba(255,255,255,.82);margin:0 0 14px;max-width:46ch;font-size:15px}
+
+/* ---------- record ---------- */
+.record-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
+.record-grid .intro-body{margin-top:32px}
+.stats{display:grid}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);align-items:end;gap:24px;padding-block:28px;border-top:1px solid var(--line)}
+.stat:last-child{border-bottom:1px solid var(--line)}
+.stat-val{font-family:var(--serif);font-style:italic;font-weight:200;font-size:clamp(64px,7.4vw,124px);line-height:.85;color:var(--umber);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat-label{font-size:14px;color:var(--ink-soft)}
+.choose{margin-top:clamp(90px,11vw,160px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.choose div{border-top:1px solid var(--ink);padding-top:22px;font-family:var(--serif);font-size:clamp(24px,2.2vw,34px);line-height:1.15;font-weight:250}
+.choose b{display:block;font-weight:560}
+.choose-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-top:clamp(90px,11vw,160px)}
+.choose-head + .choose{margin-top:48px}
+
+/* ---------- work ---------- */
+.work{background:var(--night);color:var(--paper)}
+.work .eyebrow{color:var(--stone)}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.work-head p{max-width:34ch;color:rgba(233,230,225,.7);margin:0;font-family:var(--serif);font-size:20px;line-height:1.35}
+.work-list{margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line-light)}
+.work-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px) minmax(0,160px) 110px 40px;white-space:nowrap;gap:24px;align-items:center;padding-block:clamp(22px,2.6vw,38px);border-bottom:1px solid var(--line-light);width:100%;text-align:left;position:relative}
+.work-row::before{content:"";position:absolute;inset:0;background:rgba(255,228,159,.05);transform:scaleY(0);transform-origin:bottom;transition:transform .7s var(--ease)}
+.work-row:hover::before{transform:scaleY(1)}
+.work-name{font-family:var(--serif);font-weight:250;font-size:clamp(34px,4.6vw,78px);line-height:1;letter-spacing:-.01em;transition:transform .8s var(--ease),color .5s}
+.work-row:hover .work-name{transform:translateX(24px);color:var(--gold)}
+.work-row .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(233,230,225,.62)}
+.work-row .arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-light);display:grid;place-items:center;transition:background .5s,border-color .5s,transform .6s var(--ease)}
+.work-row:hover .arrow{background:var(--gold);border-color:var(--gold);transform:rotate(-45deg)}
+.work-row:hover .arrow svg{stroke:var(--night)}
+.work-row .arrow svg{width:14px;height:14px;stroke:var(--paper);fill:none}
+.work-thumb{display:none}
+.work-preview{position:fixed;left:0;top:0;width:min(28vw,420px);aspect-ratio:4/5;pointer-events:none;z-index:50;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6);border-radius:2px}
+.work-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.work-preview img.is-on{opacity:1}
+
+/* ---------- project page ---------- */
+.project{position:fixed;inset:0;z-index:75;background:var(--paper);color:var(--ink);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;visibility:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease),visibility 0s linear 1.1s}
+.project.is-open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path 1.1s var(--ease)}
+.pbar{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:20px;color:var(--white);mix-blend-mode:difference;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.pbar button{display:inline-flex;align-items:center;gap:12px;padding:10px 0;letter-spacing:.2em;text-transform:uppercase}
+.pbar .pcount{font-variant-numeric:tabular-nums}
+.phero{position:relative;height:min(92vh,980px);min-height:540px;overflow:hidden;color:var(--white);background:var(--night)}
+.phero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,14,.35) 0%,rgba(21,17,14,0) 35%,rgba(21,17,14,.72) 100%)}
+.phero-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:max(52px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.phero .eyebrow{color:rgba(255,255,255,.75)}
+.phero h1{margin:18px 0 0}
+.ar{font-family:"Noto Naskh Arabic","Geeza Pro","Arial",serif;direction:rtl;font-weight:400}
+.phero .ar{font-size:clamp(22px,2.2vw,34px);color:var(--gold);margin:0}
+.pinfo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);padding-block:clamp(70px,9vw,130px) clamp(50px,6vw,90px);align-items:start}
+.pinfo p{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.1vw,32px);line-height:1.3;max-width:30ch}
+.pfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;margin:0}
+.pfacts div{border-top:1px solid var(--line);padding-block:18px}
+.pfacts dt{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--stone);margin-bottom:4px}
+.pfacts dd{margin:0;font-family:var(--serif);font-size:22px}
+.pgal{display:grid;gap:clamp(12px,1.6vw,26px);padding-bottom:clamp(80px,10vw,150px)}
+.prow{display:grid;gap:clamp(12px,1.6vw,26px)}
+.prow.pair{grid-template-columns:1fr 1fr}
+.prow.single{width:min(62%,760px);margin-inline:auto}
+.prow.single.right{margin-right:0}
+.pimg{display:block;width:100%;overflow:hidden;background:var(--paper-2);position:relative;transition:opacity 1.2s var(--ease),transform 1.4s var(--ease)}
+.pimg img{width:100%;height:auto;transition:transform 1.4s var(--ease)}
+.pimg:hover img{transform:scale(1.04)}
+.pimg.pre{opacity:0;transform:translateY(70px)}
+.pimg .pn{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.2em;color:var(--white);mix-blend-mode:difference;opacity:0;transition:opacity .5s}
+.pimg:hover .pn{opacity:1}
+.pnext{display:block;position:relative;height:min(70vh,720px);min-height:420px;overflow:hidden;color:var(--white);background:var(--night);width:100%;text-align:left}
+.pnext img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;transition:transform 1.6s var(--ease),opacity .8s}
+.pnext:hover img{transform:scale(1.06);opacity:.8}
+.pnext-in{position:absolute;inset:auto 0 0 0;z-index:2;padding-bottom:max(56px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.pnext .eyebrow{color:rgba(255,255,255,.75)}
+.pnext h2{margin:14px 0 0}
+.pnext .arrow{width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:background .5s,transform .7s var(--ease)}
+.pnext:hover .arrow{background:var(--gold);transform:rotate(-45deg)}
+.pnext .arrow svg{width:20px;height:20px;stroke:currentColor;fill:none}
+.pnext:hover .arrow svg{stroke:var(--night)}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;z-index:95;background:rgba(15,12,10,.97);color:var(--paper);display:grid;grid-template-rows:auto 1fr auto;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s linear .5s}
+.lb.is-open{opacity:1;visibility:visible;transition:opacity .5s}
+.lb-top,.lb-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.lb-top{padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-bottom:12px}
+.lb-foot{padding-top:12px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);color:rgba(233,230,225,.6)}
+.lb-stage{display:grid;place-items:center;min-height:0;position:relative;touch-action:pan-y}
+.lb-stage img{max-width:min(92vw,1700px);max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:1px solid var(--line-light);display:grid;place-items:center;background:rgba(21,17,14,.35);transition:background .4s,border-color .4s}
+.lb-nav:hover{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.lb-nav svg{width:18px;height:18px;stroke:currentColor;fill:none}
+.lb-prev{left:max(16px,env(safe-area-inset-left,0px),2vw)}
+.lb-next{right:max(16px,env(safe-area-inset-right,0px),2vw)}
+.lb-top button{letter-spacing:.2em;text-transform:uppercase;padding:10px 0}
+
+/* ---------- questions ---------- */
+.questions-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,120px);align-items:start}
+.q-sticky{position:sticky;top:120px}
+.q-sticky .sub{margin-top:34px;font-family:var(--serif);font-size:clamp(20px,1.7vw,26px);line-height:1.4;font-weight:300}
+.q-sticky .sub b{font-weight:560}
+.q-list{border-top:1px solid var(--line)}
+.q{border-bottom:1px solid var(--line)}
+.q button{display:grid;grid-template-columns:56px minmax(0,1fr) 24px;gap:16px;width:100%;align-items:center;text-align:left;padding-block:30px}
+.q .qn{font-family:var(--serif);font-style:italic;font-weight:250;font-size:26px;color:var(--umber)}
+.q .qt{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.3vw,36px);line-height:1.15}
+.q .plus{position:relative;width:18px;height:18px}
+.q .plus::before,.q .plus::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;background:var(--ink);transition:transform .6s var(--ease)}
+.q .plus::after{transform:rotate(90deg)}
+.q.is-open .plus::after{transform:rotate(0)}
+.q-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.q.is-open .q-answer{grid-template-rows:1fr}
+.q-answer>div{overflow:hidden}
+.q-answer p{margin:0;padding:0 0 32px 72px;color:var(--ink-soft);max-width:52ch}
+.partner{margin-top:56px;padding:34px 36px;background:var(--paper-2);display:grid;gap:10px}
+.partner p{margin:0;font-family:var(--serif);font-size:22px;line-height:1.35;font-weight:300}
+
+/* ---------- commitments ---------- */
+.commit{background:var(--umber-deep);color:var(--white);position:relative;overflow:hidden}
+.commit .eyebrow{color:var(--sand)}
+.commit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(40px,6vw,100px);margin-top:clamp(56px,7vw,100px)}
+.commit-item{display:grid;grid-template-columns:80px minmax(0,1fr);gap:22px;padding-block:40px;border-top:1px solid var(--line-light);position:relative}
+.commit-item::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.commit-item:hover::after{transform:scaleX(1)}
+.commit-item .num{font-family:var(--serif);font-style:italic;font-weight:250;font-size:48px;line-height:1;color:var(--gold)}
+.commit-item h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.2vw,34px);line-height:1.1;margin:0 0 12px}
+.commit-item p{margin:0;color:var(--sand);max-width:40ch}
+.house{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end}
+.house p{color:var(--sand);margin:0 0 14px;max-width:48ch}
+.house .scale{margin-top:22px;padding:22px 26px;border:1px solid var(--line-light)}
+.house .scale .eyebrow{color:var(--gold);display:block;margin-bottom:8px}
+.house .scale p{color:var(--white);margin:0}
+
+/* ---------- contact ---------- */
+.contact{position:relative;color:var(--white);overflow:hidden;background:var(--night)}
+.contact-media{position:absolute;inset:0}
+.contact-media img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(21,17,14,.88) 0%,rgba(21,17,14,.55) 60%,rgba(21,17,14,.7) 100%)}
+.contact-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:start}
+.contact .eyebrow{color:rgba(255,255,255,.7)}
+.contact h2{margin:24px 0 0}
+.contact h2 b{font-weight:560}
+.contact-lede{color:rgba(255,255,255,.82);max-width:44ch;margin-top:30px}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;margin-top:52px}
+.detail small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+.detail .val{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:clamp(19px,1.6vw,24px);user-select:all}
+.copy{font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line-light);border-radius:99px;color:rgba(255,255,255,.75);user-select:none;transition:background .4s,color .4s}
+.copy:hover{background:var(--white);color:var(--night)}
+.form{background:rgba(21,17,14,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line-light);padding:clamp(26px,3vw,44px);display:grid;gap:22px}
+.form h3{font-family:var(--serif);font-weight:300;font-size:28px;margin:0}
+.field{display:grid;gap:6px}
+.field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--white);background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;border-radius:0;transition:border-color .4s;width:100%}
+.field select option{color:var(--ink)}
+.field textarea{resize:vertical;min-height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form .btn{justify-self:start;color:var(--white)}
+.form-done{display:grid;gap:12px}
+.form-done p{margin:0;color:rgba(255,255,255,.82)}
+.form-done .h3{color:var(--gold)}
+
+/* ---------- footer ---------- */
+.footer{background:var(--night);color:var(--paper);padding-top:clamp(80px,9vw,140px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px);overflow:hidden}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:end}
+.footer-top p{font-family:var(--serif);font-size:clamp(26px,2.6vw,40px);line-height:1.15;font-weight:250;max-width:20ch;margin:0}
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,230,225,.7)}
+.footer-links a:hover{color:var(--gold)}
+.footer-logo{margin-top:clamp(60px,8vw,120px);overflow:hidden}
+.footer-logo svg{width:100%;height:auto;display:block}
+.footer-logo path{fill:var(--paper)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,230,225,.5)}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--night);color:var(--paper);display:grid;place-items:center}
+.loader-logo{overflow:hidden}
+.loader-logo svg{width:min(46vw,280px);height:auto;display:block}
+.loader-logo path{fill:var(--paper)}
+.loader-count{position:absolute;right:max(16px,env(safe-area-inset-right,0px),5vw);bottom:calc(env(safe-area-inset-bottom,0px) + 36px);font-family:var(--serif);font-style:italic;font-weight:200;font-size:clamp(56px,8vw,120px);line-height:1;font-variant-numeric:tabular-nums;color:var(--gold)}
+.loader-tag{position:absolute;left:max(16px,env(safe-area-inset-left,0px),5vw);bottom:calc(env(safe-area-inset-bottom,0px) + 44px);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--stone)}
+.loader-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .nav-links{display:none}
+  .hero-bottom,.manifesto-grid,.record-grid,.questions-grid,.journal-inner,.contact-inner,.house{grid-template-columns:minmax(0,1fr)}
+  .q-sticky{position:static}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(n){margin-top:0}
+  .step:nth-child(2n){margin-top:90px}
+  .menu{grid-template-columns:1fr}
+  .menu-media{display:none}
+  .work-preview{display:none}
+}
+@media (max-width:900px){
+  .caps-track{flex-direction:column;width:auto}
+  .cap-intro,.cap{width:auto}
+  .cap{grid-template-columns:minmax(0,1fr)}
+  .cap .img-frame{height:auto;aspect-ratio:4/3}
+  .cap .img-frame img{width:100%;margin:0}
+  .caps-bar,.caps-hint{display:none}
+}
+@media (max-width:700px){
+  .hero-meta span:last-child{display:none}
+  .nav-cta{display:none}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step:nth-child(2n){margin-top:0}
+  .method-path{display:none}
+  .stat{grid-template-columns:minmax(0,1fr)}
+  .choose,.commit-grid{grid-template-columns:minmax(0,1fr)}
+  .work-row{grid-template-columns:minmax(0,1fr) 40px;row-gap:10px}
+  .work-row .meta{grid-column:1;}
+  .work-row .meta.loc,.work-row .meta.year{display:none}
+  .work-row .arrow{grid-row:2;grid-column:2}
+  .work-thumb{display:block;grid-column:1/-1;aspect-ratio:16/10;overflow:hidden;margin-bottom:6px}
+  .work-thumb img{width:100%;height:100%;object-fit:cover}
+  .details,.row2{grid-template-columns:minmax(0,1fr)}
+  .pinfo{grid-template-columns:minmax(0,1fr)}
+  .prow.pair{grid-template-columns:minmax(0,1fr)}
+  .prow.single{width:100%}
+  .lb-nav{display:none}
+  .q-answer p{padding-left:0}
+  .belief{grid-template-columns:54px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .grain{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav wrap" id="nav">
+  <a href="#top" class="logo" aria-label="NAD home" data-cursor="link">
+    <svg viewBox="0 0 202 47.307" aria-hidden="true"><path d="M178.854,46.237l-74.393.07-.014-45.306,74.24.061c12.487.01,22.242,10.319,22.313,22.505C201.069,35.639,191.359,46.225,178.854,46.237ZM178.697,39.598c8.856-.004,15.724-7.506,15.667-16.024-.056-8.508-6.908-15.862-15.690-15.869l-67.567-.052.022,31.975L178.697,39.598Z"/><path d="M46.318,46.269l-6.602.03L11.726,10.574c-.676-.862-1.799-.937-2.657-.614-1.003.379-1.453,1.313-1.453,2.476l.004,33.838-6.62.008.005-45.272,6.562-.007,27.988,35.717c.646.825,1.638,1.072,2.555.733.695-.256,1.585-.964,1.585-1.998l.008-34.455,6.613.032L46.318,46.269Z"/><path d="M63.033,13.713c-.736-.86-1.569-1.075-2.547-.796-.651.185-1.638.931-1.639,1.954l-.015,31.428-6.632-.015V1.025s6.642.014,6.642.014l38.68,45.196-6.596.057L63.033,13.713Z"/></svg>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#studio" data-cursor="link">Studio</a>
+    <a href="#capabilities" data-cursor="link">Capabilities</a>
+    <a href="#method" data-cursor="link">Method</a>
+    <a href="#work" data-cursor="link">Work</a>
+    <a href="#contact" data-cursor="link">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <a href="#contact" class="btn nav-cta" data-magnetic data-cursor="link">Start a project</a>
+    <button class="menu-btn" id="menuOpen" aria-label="Open menu" aria-expanded="false" data-cursor="link"><i><span></span><span></span></i></button>
+  </div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu-close" id="menuClose" data-cursor="link">Close</button>
+  <div class="menu-list wrap">
+    <a href="#studio" data-img="img/rusukh-courtyard.jpg" data-cursor="link"><small>01</small>Studio</a>
+    <a href="#capabilities" data-img="img/nomas-terrace.jpg" data-cursor="link"><small>02</small>Capabilities</a>
+    <a href="#method" data-img="img/jala-detail.jpg" data-cursor="link"><small>03</small>Method</a>
+    <a href="#work" data-img="img/sanam-tower.jpg" data-cursor="link"><small>04</small>Selected Work</a>
+    <a href="#contact" data-img="img/hero-nomas-night.jpg" data-cursor="link"><small>05</small>Contact</a>
+    <div class="menu-foot wrap"><span>info@nad-sa.co</span><span>+966 59 180 8324</span><span>Riyadh, Saudi Arabia</span></div>
+  </div>
+  <div class="menu-media" aria-hidden="true"></div>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-media"><img src="img/nomas-pool.jpg" alt="Nomas Resort at dusk: a lit pool, palms and stone courtyard" fetchpriority="high"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-meta" data-hero-fade><span>A Real Estate Project House</span><span>Riyadh · Est. 2018</span></div>
+    <div class="hero-bottom">
+      <h1 class="h-display" data-lines>
+        <span class="line"><span class="line-in">Where real value</span></span>
+        <span class="line"><span class="line-in"><b>becomes</b> <i>visible.</i></span></span>
+      </h1>
+      <div class="hero-side" data-hero-fade>
+        <p>We read a project before we present it, find what makes it matter, and turn that truth into a presence the market understands and trusts.</p>
+        <span class="scroll-cue"><b></b>Scroll to explore</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-inner">
+  <span>Sanam Tower</span><span>Nomas Resort</span><span>Rusukh Villa</span><span>Al-Mousa Villa</span><span>Jala Villa</span><span>The Garden</span>
+  <span>Sanam Tower</span><span>Nomas Resort</span><span>Rusukh Villa</span><span>Al-Mousa Villa</span><span>Jala Villa</span><span>The Garden</span>
+</div></div>
+
+<!-- STUDIO -->
+<section class="section wrap" id="studio">
+  <span class="eyebrow" data-reveal>Who we are</span>
+  <p class="manifesto-text" data-words>We don’t begin by selling a project. We begin by building its value, and we treat every project as if our own name were written into its title.</p>
+  <div class="manifesto-grid">
+    <div>
+      <div class="img-frame frame-tall" data-img-reveal><img src="img/rusukh-courtyard.jpg" alt="A courtyard in Rusukh Villa, Diriyah, with an olive tree and a family by the fire" loading="lazy" data-parallax></div>
+      <div class="frame-caption">Rusukh Villa · Diriyah</div>
+    </div>
+    <div>
+      <span class="eyebrow" data-reveal>How we see it</span>
+      <p class="intro-body" data-reveal>NAD is a real estate project house for developers who see more in their projects than square metres on a plan. We take on only a few developments at a time, so every image, every word and every launch can meet the standard the project deserves.</p>
+      <div class="beliefs" style="margin-top:48px">
+        <div class="belief" data-reveal><span class="num">01</span><div><h3>Marketing is part of the meaning.</h3><p>It is how the market first comes to understand what a project truly is, so it starts on day one.</p></div></div>
+        <div class="belief" data-reveal><span class="num">02</span><div><h3>Creativity is an instrument.</h3><p>It makes value visible long before price becomes the conversation.</p></div></div>
+        <div class="belief" data-reveal><span class="num">03</span><div><h3>Demand is an experience.</h3><p>One clear, connected journey carries the right interest all the way to a decision.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="caps" id="capabilities" aria-label="Capabilities">
+  <div class="caps-scroller">
+    <div class="caps-track wrap">
+      <div class="cap-intro">
+        <div>
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="h2" style="margin-top:22px">A distinctive presence <b>worthy of the project.</b></h2>
+        </div>
+        <div>
+          <p class="lede">Four instruments, activated according to what each project needs to appear as it truly is.</p>
+          <div class="caps-hint" style="margin-top:28px">Keep scrolling <svg width="34" height="10" viewBox="0 0 34 10" fill="none" stroke="currentColor"><path d="M0 5h32M28 1l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+      <article class="cap">
+        <div class="img-frame"><img src="img/sanam-tower.jpg" alt="Sanam Tower, Riyadh, at blue hour" loading="lazy" data-hparallax></div>
+        <div><span class="cap-num">01</span><h3 class="h2" style="font-size:clamp(36px,3.8vw,64px)">Project<br><b>Direction</b></h3><p>We translate a project’s vision, architectural character and market value into one coherent identity, so it is recognised for what it is and remembered for it.</p><div class="tags"><span>Strategy</span><span>Positioning</span><span>Messaging</span></div></div>
+      </article>
+      <article class="cap">
+        <div class="img-frame"><img src="img/jala-living.jpg" alt="Living room in Jala Villa with a sculpted sofa and dark timber wall" loading="lazy" data-hparallax></div>
+        <div><span class="cap-num">02</span><h3 class="h2" style="font-size:clamp(36px,3.8vw,64px)">Brand &amp;<br><b>Narrative</b></h3><p>Identity, story, voice and content that give the project a language of its own, and a reason to be talked about.</p><div class="tags"><span>Identity</span><span>Storytelling</span><span>Content</span></div></div>
+      </article>
+      <article class="cap">
+        <div class="img-frame"><img src="img/mousa-dusk.jpg" alt="Al-Mousa Villa, Al Khobar, glowing at dusk" loading="lazy" data-hparallax></div>
+        <div><span class="cap-num">03</span><h3 class="h2" style="font-size:clamp(36px,3.8vw,64px)">Visual &amp; Off-Plan<br><b>Storytelling</b></h3><p>Photography, film, sales materials and architectural models that let buyers see, and believe in, what has yet to be built.</p><div class="tags"><span>Photography</span><span>Film</span><span>3D &amp; Models</span></div></div>
+      </article>
+      <article class="cap">
+        <div class="img-frame"><img src="img/nomas-fire.jpg" alt="Nomas Resort: a fire lounge beside the pool" loading="lazy" data-hparallax></div>
+        <div><span class="cap-num">04</span><h3 class="h2" style="font-size:clamp(36px,3.8vw,64px)">Launch &amp;<br><b>Presence</b></h3><p>Launches, events, relations and media: moments designed to build trust and extend a project’s reputation well beyond the launch itself.</p><div class="tags"><span>Launch events</span><span>PR</span><span>Partnerships</span></div></div>
+      </article>
+    </div>
+  </div>
+  <div class="wrap"><div class="caps-bar"><i></i></div></div>
+</section>
+
+<!-- METHOD -->
+<section class="method section wrap" id="method">
+  <div class="method-head">
+    <div><span class="eyebrow" data-reveal>The NAD Method</span><h2 class="h2" style="margin-top:22px" data-lines><span class="line"><span class="line-in">How we work</span></span><span class="line"><span class="line-in"><b>with a project</b></span></span></h2></div>
+    <p data-reveal><b>The NAD method</b> doesn’t start with the output. It starts with reading.</p>
+  </div>
+  <div class="method-body">
+    <svg class="method-path" viewBox="0 0 1200 900" preserveAspectRatio="none" aria-hidden="true"><path id="methodPath" d="M-40 140 C 120 60, 200 220, 150 300 S 90 470, 300 470 S 520 330, 560 430 S 470 700, 640 760 S 860 560, 820 360 S 960 120, 1060 200 S 1100 560, 980 680 S 1120 880, 1260 820"/></svg>
+    <div class="steps">
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">01</span><h3>Read</h3></div><p>The product, the location, the developer, the alternatives, the buyer’s decision, and the facts that can’t be dressed up.</p></div>
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">02</span><h3>Find</h3></div><p>The value the project truly holds, and the proof that gives it meaning.</p></div>
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">03</span><h3>Frame</h3></div><p>That value becomes a clear position, an idea, a story and a set of messages.</p></div>
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">04</span><h3>Make Visible</h3></div><p>Presence built through identity, content, experiences and presentation materials.</p></div>
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">05</span><h3>Build Demand</h3></div><p>The right attention, directed to a project that is now understood and worthy of trust.</p></div>
+      <div class="step" data-reveal><div class="step-top"><span class="step-dot"></span><span class="step-num">06</span><h3>Carry the Decision</h3></div><p>The promise aligned with the response, the visit and the offer, so the experience never breaks at the first sign of interest.</p></div>
+    </div>
+  </div>
+  <p class="method-foot" data-reveal>Each stage protects the next. When the path holds together, the sale becomes a natural result rather than a pressured beginning.</p>
+</section>
+
+<!-- JOURNAL -->
+<section class="journal" aria-label="The NAD Journal">
+  <div class="journal-media"><img src="img/sanam-facade.jpg" alt="Sandstone facade of Sanam Tower lit at dusk" loading="lazy" data-scrub-scale></div>
+  <div class="journal-inner wrap">
+    <div>
+      <span class="eyebrow" data-reveal>The NAD Journal · An essay</span>
+      <h2 class="h-display" style="font-size:clamp(44px,6.6vw,118px)" data-lines>
+        <span class="line"><span class="line-in">Cities change.</span></span>
+        <span class="line"><span class="line-in">Streets are redrawn.</span></span>
+        <span class="line"><span class="line-in"><b>Some places remain.</b></span></span>
+      </h2>
+    </div>
+    <div class="journal-copy" data-reveal>
+      <p class="journal-quote">A place does not need to be seen. It needs its value to be understood.</p>
+      <p>Years from now, new districts will rise and skylines will be rewritten. A few places will stay alive in memory, because they were told the way they deserved.</p>
+      <p>Those are the stories we look for. Somewhere between a developer’s vision and the moment someone calls a place home for a lifetime, we are proud to be part of the story.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD -->
+<section class="section wrap" id="record">
+  <div class="record-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Track record</span>
+      <h2 class="h2" style="margin-top:22px" data-lines><span class="line"><span class="line-in">From experience</span></span><span class="line"><span class="line-in"><b>to judgement</b></span></span></h2>
+      <p class="intro-body" data-reveal>NAD was founded in Riyadh in 2018. Before that, its founder spent four years inside Dubai’s off-plan market, where a project is sold on how clearly people can see it and trust it before it exists. Today we read the Saudi market from within, with local instinct and a sharper understanding of how buyers decide.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val" data-count="2018" data-from="1990">2018</span><span class="stat-label">Founded in Riyadh</span></div>
+      <div class="stat"><span class="stat-val" data-count="4" data-from="0" data-suffix=" yrs">4 yrs</span><span class="stat-label">Inside Dubai’s off-plan market</span></div>
+      <div class="stat"><span class="stat-val" data-count="300" data-from="0" data-suffix="M+">300M+</span><span class="stat-label">In project sales value</span></div>
+    </div>
+  </div>
+  <div class="choose-head">
+    <h2 class="h2" data-lines><span class="line"><span class="line-in">We choose</span></span><span class="line"><span class="line-in"><b>carefully.</b></span></span></h2>
+    <p class="lede" data-reveal>Volume does not build a reputation. Choosing the right projects does. We accept a project when we see genuine value worth building, and a developer ready to give it room.</p>
+  </div>
+  <div class="choose">
+    <div data-reveal>Fewer projects.<b>Greater focus.</b></div>
+    <div data-reveal>Deeper knowledge.<b>Clearer decisions.</b></div>
+    <div data-reveal>Considered presence.<b>Lasting partnerships.</b></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work section wrap" id="work">
+  <div class="work-head">
+    <div><span class="eyebrow" data-reveal>Selected work</span><h2 class="h2" style="margin-top:22px" data-lines><span class="line"><span class="line-in">Projects we carry</span></span><span class="line"><span class="line-in"><b>as our own.</b></span></span></h2></div>
+    <p data-reveal>Six projects, photographed and presented by NAD. Open one to see the full story.</p>
+  </div>
+  <div class="work-list" id="workList"></div>
+</section>
+<div class="work-preview" id="workPreview" aria-hidden="true"></div>
+
+<!-- QUESTIONS -->
+<section class="section wrap" id="question">
+  <div class="questions-grid">
+    <div class="q-sticky">
+      <span class="eyebrow" data-reveal>The first question</span>
+      <h2 class="h2" style="margin-top:22px" data-lines><span class="line"><span class="line-in">Every project</span></span><span class="line"><span class="line-in">begins with</span></span><span class="line"><span class="line-in"><b>a question.</b></span></span></h2>
+      <p class="sub" data-reveal>Not: what service do you need?<br><b>But: what does this project deserve?</b></p>
+    </div>
+    <div>
+      <div class="q-list" id="qList">
+        <div class="q is-open"><button aria-expanded="true"><span class="qn">i.</span><span class="qt">What is its true value?</span><span class="plus"></span></button><div class="q-answer"><div><p>And to whom does that value genuinely matter? We define it before anything is designed.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span class="qn">ii.</span><span class="qt">What does the developer see?</span><span class="plus"></span></button><div class="q-answer"><div><p>And what must the market see in order to understand it? The distance between the two is where our work begins.</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span class="qn">iii.</span><span class="qt">Where is trust built?</span><span class="plus"></span></button><div class="q-answer"><div><p>And where could it be lost before the journey to a decision even begins?</p></div></div></div>
+        <div class="q"><button aria-expanded="false"><span class="qn">iv.</span><span class="qt">What must endure?</span><span class="plus"></span></button><div class="q-answer"><div><p>And what should never be said, or promised? Restraint is part of a reputation.</p></div></div></div>
+      </div>
+      <div class="partner" data-reveal><span class="eyebrow">Project-first partnership</span><p>We stand beside a project from the moment we first read it, long before the first advertisement is bought.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ONE HOUSE / COMMITMENTS -->
+<section class="commit section wrap" id="house">
+  <div class="house">
+    <div><span class="eyebrow" data-reveal>One house</span><h2 class="h2" style="margin-top:22px" data-lines><span class="line"><span class="line-in">One name.</span></span><span class="line"><span class="line-in"><b>One system.</b></span></span></h2></div>
+    <div data-reveal>
+      <p>For the developer, NAD is the single partner that carries a project from understanding its value, to building its presence, to creating the demand around it. Strategy, creativity, content, relations, experiences and digital marketing all work under one roof.</p>
+      <div class="scale"><span class="eyebrow">When scale grows</span><p>We dedicate an independent team to the project, while its name, accountability and point of contact remain under the same house.</p></div>
+    </div>
+  </div>
+  <div class="commit-grid">
+    <div class="commit-item" data-reveal><span class="num">01</span><div><h3>Clarity from the start</h3><p>We define the objective, NAD’s role and the scope of every decision before execution begins.</p></div></div>
+    <div class="commit-item" data-reveal><span class="num">02</span><div><h3>Accountable leadership</h3><p>Every project has a clearly named owner and a steady rhythm of review.</p></div></div>
+    <div class="commit-item" data-reveal><span class="num">03</span><div><h3>Transparency along the way</h3><p>We see what works and what doesn’t, and we change course when the evidence says so.</p></div></div>
+    <div class="commit-item" data-reveal><span class="num">04</span><div><h3>Confidentiality by design</h3><p>A project’s information, pricing and decisions are part of the trust placed in us, never material for display.</p></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact section" id="contact">
+  <div class="contact-media"><img src="img/hero-nomas-night.jpg" alt="Nomas Resort at night: an arched pavilion reflected in the pool" loading="lazy" data-parallax></div>
+  <div class="contact-inner wrap">
+    <div>
+      <span class="eyebrow" data-reveal>Working together</span>
+      <h2 class="h2" data-lines><span class="line"><span class="line-in">If a project deserves</span></span><span class="line"><span class="line-in">to be told well,</span></span><span class="line"><span class="line-in"><b>we may be the</b></span></span><span class="line"><span class="line-in"><b>right partner.</b></span></span></h2>
+      <p class="contact-lede" data-reveal>Every partnership begins with an honest conversation about the project: what it is, where its opportunity lies, and what it needs to reach the market the way it deserves.</p>
+      <div class="details" data-reveal>
+        <div class="detail"><small>Email</small><span class="val"><span>info@nad-sa.co</span><button class="copy" data-copy="info@nad-sa.co">Copy</button></span></div>
+        <div class="detail"><small>Phone</small><span class="val"><span>+966 59 180 8324</span><button class="copy" data-copy="+966591808324">Copy</button></span></div>
+        <div class="detail"><small>Web</small><span class="val">nad-sa.co</span></div>
+        <div class="detail"><small>Studio</small><span class="val">Riyadh, Saudi Arabia</span></div>
+      </div>
+    </div>
+    <form class="form" id="form" novalidate data-reveal>
+      <h3>Tell us about the project</h3>
+      <div class="row2">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-company">Developer / company</label><input id="f-company" name="company" autocomplete="organization"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-type">Project type</label><select id="f-type" name="type"><option>Residential</option><option>Commercial</option><option>Hospitality</option><option>Mixed-use</option><option>Off-plan launch</option></select></div>
+        <div class="field"><label for="f-city">City</label><input id="f-city" name="city" placeholder="Riyadh"></div>
+      </div>
+      <div class="field"><label for="f-phone">Phone or email</label><input id="f-phone" name="contact" required></div>
+      <div class="field"><label for="f-msg">What should we know?</label><textarea id="f-msg" name="message" placeholder="Stage, scale, timeline…"></textarea></div>
+      <button class="btn" type="submit" data-magnetic data-cursor="link">Request a conversation <svg viewBox="0 0 14 14" fill="none" stroke="currentColor"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      <p id="formErr" style="margin:0;color:var(--gold);font-size:13px" hidden>Please add your name and a phone number or email so we can reach you.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer wrap">
+  <div class="footer-top">
+    <p>Where real value becomes visible.</p>
+    <div class="footer-links"><a href="#studio" data-cursor="link">Studio</a><a href="#method" data-cursor="link">Method</a><a href="#work" data-cursor="link">Work</a><a href="#contact" data-cursor="link">Contact</a><a href="#top" data-cursor="link" id="toTop">Back to top ↑</a></div>
+  </div>
+  <div class="footer-logo"><svg viewBox="0 0 202 47.307" aria-label="NAD"><path d="M178.854,46.237l-74.393.07-.014-45.306,74.24.061c12.487.01,22.242,10.319,22.313,22.505C201.069,35.639,191.359,46.225,178.854,46.237ZM178.697,39.598c8.856-.004,15.724-7.506,15.667-16.024-.056-8.508-6.908-15.862-15.690-15.869l-67.567-.052.022,31.975L178.697,39.598Z"/><path d="M46.318,46.269l-6.602.03L11.726,10.574c-.676-.862-1.799-.937-2.657-.614-1.003.379-1.453,1.313-1.453,2.476l.004,33.838-6.62.008.005-45.272,6.562-.007,27.988,35.717c.646.825,1.638,1.072,2.555.733.695-.256,1.585-.964,1.585-1.998l.008-34.455,6.613.032L46.318,46.269Z"/><path d="M63.033,13.713c-.736-.86-1.569-1.075-2.547-.796-.651.185-1.638.931-1.639,1.954l-.015,31.428-6.632-.015V1.025s6.642.014,6.642.014l38.68,45.196-6.596.057L63.033,13.713Z"/></svg></div>
+  <div class="footer-bottom"><span>© 2026 NAD · A Real Estate Project House</span><span>Riyadh, Saudi Arabia</span></div>
+</footer>
+
+<!-- PROJECT PAGE -->
+<div class="project" id="project" role="dialog" aria-modal="true" aria-labelledby="pTitle" aria-hidden="true" data-lenis-prevent>
+  <div class="pbar wrap">
+    <button id="pBack" data-cursor="link"><svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor"><path d="M22 5H2M6 1L2 5l4 4"/></svg>All projects</button>
+    <span class="pcount" id="pCount"></span>
+  </div>
+  <header class="phero">
+    <img id="pCover" alt="">
+    <div class="phero-text wrap">
+      <div><span class="eyebrow" id="pEyebrow"></span><h1 class="h-display" id="pTitle"></h1></div>
+      <p class="ar" id="pAr"></p>
+    </div>
+  </header>
+  <section class="pinfo wrap">
+    <p id="pText"></p>
+    <dl class="pfacts" id="pFacts"></dl>
+  </section>
+  <div class="pgal wrap" id="pGal"></div>
+  <button class="pnext" id="pNext" data-cursor="view">
+    <img id="pNextImg" alt="">
+    <span class="pnext-in wrap"><span><span class="eyebrow">Next project</span><span class="h2" style="display:block" id="pNextName"></span></span><span class="arrow"><svg viewBox="0 0 20 20"><path d="M2 10h16M12 4l6 6-6 6"/></svg></span></span>
+  </button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <div class="lb-top wrap"><span id="lbTitle"></span><button id="lbClose" data-cursor="link">Close ✕</button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo" data-cursor="link"><svg viewBox="0 0 18 18"><path d="M16 9H2M7 4L2 9l5 5"/></svg></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo" data-cursor="link"><svg viewBox="0 0 18 18"><path d="M2 9h14M11 4l5 5-5 5"/></svg></button>
+  </div>
+  <div class="lb-foot wrap"><span id="lbCount"></span><span>← → to browse · Esc to close</span></div>
+</div>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span>View</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const G = window.gsap && window.ScrollTrigger && !reduce;
+
+  /* ---------- projects (folders from the NAD Drive) ---------- */
+  const PROJECTS = [
+    { slug: 'sanam-tower', name: 'Sanam Tower', ar: 'برج سنام', dir: 'sanam', type: 'Commercial', loc: 'Riyadh', year: '2025', cover: 'CT2A2434', pos: '50% 60%',
+      text: 'A commercial tower where a sandstone arcade of pointed arches carries a grid of stone and glass. The series follows it from bright midday to blue hour, and inside to its lounges.',
+      imgs: [['CT2A9014',1200,1800],['CT2A9249',1200,1800],['CT2A3171',1800,1200],['CT2A2625',1200,1800],['CT2A2752',1200,1800],['CT2A8959',1800,1200]] },
+    { slug: 'nomas-resort', name: 'Nomas Resort', ar: 'منتجع نومس', dir: 'nomas', type: 'Hospitality', loc: 'Saudi Arabia', year: '2026', cover: '1N2A9865', pos: '50% 55%',
+      text: 'Stone walls, open terraces and long pools, captured at dusk as the fire pits and interiors come alive. A resort told through warmth, light and stillness.',
+      imgs: [['1N2A0267',1800,1201],['1N2A9842',1201,1800],['1N2A0751',1201,1800],['1N2A0672',1800,1201],['1N2A0588',1800,1201],['1N2A9567',1201,1800],['1N2A0600',1201,1800],['1N2A0309',1800,1201],['1N2A9594',1800,1201],['1N2A9326',1201,1800]] },
+    { slug: 'rusukh-villa', name: 'Rusukh Villa', ar: 'فيلا رسوخ الدرعية', dir: 'rusukh', type: 'Residential', loc: 'Diriyah', year: '2025', cover: 'CT2A5020', pos: '50% 62%',
+      text: 'A Diriyah villa where sandstone, arches and a planted courtyard frame calm modern interiors, from the entrance gate to the bedroom.',
+      imgs: [['CT2A3543',1200,1800],['CT2A4230',1800,1200],['CT2A0337',1800,1200],['CT2A3369',1800,1200]] },
+    { slug: 'al-mousa-villa', name: 'Al-Mousa Villa', ar: 'فيلا الموسى · الخبر', dir: 'khobar', type: 'Residential', loc: 'Al Khobar', year: '2025', cover: 'CT2A2456', pos: '50% 50%',
+      text: 'Contemporary villas in Al Khobar: white volumes, teal-framed glazing and private gardens, photographed from morning light to dusk.',
+      imgs: [['1N2A0739',1800,1201],['CT2A1022',1313,1800],['CT2A1626',1200,1800],['1N2A0817',1800,1388],['CT2A2634',1800,1200],['CT2A2522',1200,1800],['CT2A1073',1200,1800],['1N2A0726',1800,1201],['CT2A1315',1800,1200],['1N2A0843',1201,1800],['1N2A1151',1201,1800],['CT2A1741',1800,1200],['CT2A2534',1200,1800]] },
+    { slug: 'jala-villa', name: 'Jala Villa', ar: 'فيلا جلى', dir: 'jala', type: 'Residential · Interiors', loc: 'Saudi Arabia', year: '2025', cover: '1N2A9483', pos: '50% 55%',
+      text: 'Interiors in deep timber, bronze and soft upholstery: a villa where every surface is considered, from the kitchen joinery to the sculpted living room.',
+      imgs: [['1N2A9596',1800,1201],['1N2A0412',1201,1800],['1N2A0528',1201,1800],['1N2A9315',1800,1201],['1N2A9820',1219,1800]] },
+    { slug: 'the-garden', name: 'The Garden', ar: 'صالح الحيدان', dir: 'haidan', type: 'Commercial', loc: 'Saudi Arabia', year: '2026', cover: '1N2A6301', pos: '50% 55%',
+      text: 'A commercial building wrapped in a living facade of hanging greenery, lit at night so the planting itself becomes the architecture.',
+      imgs: [['1N2A6797',1201,1800],['1N2A7497',1201,1800],['1N2A6203',1201,1800],['1N2A7101',1201,1800]] }
+  ];
+  const pimg = (p, n) => `img/p/${p.dir}/${n}.jpg`;
+  const list = $('#workList'), preview = $('#workPreview');
+  PROJECTS.forEach((p, i) => {
+    const b = document.createElement('a');
+    b.className = 'work-row'; b.href = '#project-' + p.slug; b.dataset.i = i; b.dataset.cursor = 'view'; b.setAttribute('data-reveal', '');
+    b.innerHTML = `<span class="work-thumb"><img src="${pimg(p, p.cover)}" alt="" loading="lazy"></span>
+      <span class="work-name">${p.name}</span><span class="meta">${p.type}</span><span class="meta loc">${p.loc}</span><span class="meta year">${p.imgs.length + 1} photos</span>
+      <span class="arrow"><svg viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span>`;
+    list.appendChild(b);
+    const im = new Image(); im.src = pimg(p, p.cover); im.alt = ''; im.dataset.i = i; preview.appendChild(im);
+  });
+
+  /* ---------- project page ---------- */
+  const proj = $('#project'), gal = $('#pGal');
+  let cur = -1, lenis = null, io = null;
+  const pad = n => String(n).padStart(2, '0');
+  function allImgs(p) { return [[p.cover]].concat(p.imgs); }
+  function buildGallery(p) {
+    const rows = []; let buf = [];
+    p.imgs.forEach((im, k) => { const it = { n: im[0], land: im[1] > im[2], k: k + 2 };
+      if (it.land) rows.push({ t: 'full', items: [it] }); else { buf.push(it); if (buf.length === 2) { rows.push({ t: 'pair', items: buf }); buf = []; } } });
+    if (buf.length) rows.push({ t: 'single' + (rows.length % 2 ? ' right' : ''), items: buf });
+    gal.innerHTML = rows.map(r => `<div class="prow ${r.t}">${r.items.map(it =>
+      `<button class="pimg" data-k="${it.k - 1}" data-cursor="view" aria-label="Open photo ${it.k}"><img src="${pimg(p, it.n)}" alt="${p.name}, photo ${it.k}" loading="lazy" width="${it.land ? 1800 : 1200}" height="${it.land ? 1200 : 1800}"><span class="pn">${pad(it.k)}</span></button>`).join('')}</div>`).join('');
+  }
+  function openProject(i) {
+    const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length], first = cur === -1 || !proj.classList.contains('is-open');
+    cur = i;
+    $('#pCover').src = pimg(p, p.cover); $('#pCover').style.objectPosition = p.pos; $('#pCover').alt = p.name;
+    $('#pEyebrow').textContent = `Selected work · ${pad(i + 1)} / ${pad(PROJECTS.length)}`;
+    $('#pTitle').innerHTML = `<span class="line"><span class="line-in">${p.name}</span></span>`;
+    $('#pAr').textContent = p.ar;
+    $('#pText').textContent = p.text;
+    $('#pFacts').innerHTML = [['Category', p.type], ['Location', p.loc], ['Year', p.year], ['Photographs', allImgs(p).length]].map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
+    $('#pCount').textContent = `${pad(i + 1)} / ${pad(PROJECTS.length)}`;
+    buildGallery(p);
+    $('#pNextImg').src = pimg(next, next.cover); $('#pNextName').textContent = next.name;
+    proj.scrollTop = 0;
+    proj.classList.add('is-open'); proj.setAttribute('aria-hidden', 'false');
+    lenis && lenis.stop(); document.documentElement.style.overflow = 'hidden';
+    if (G) {
+      gsap.fromTo('#pCover', { scale: 1.25 }, { scale: 1, duration: 2.2, ease: 'expo.out', delay: first ? .25 : 0 });
+      gsap.fromTo('#pTitle .line-in', { yPercent: 115 }, { yPercent: 0, duration: 1.4, ease: 'expo.out', delay: first ? .5 : .2 });
+      gsap.fromTo(['#pEyebrow', '#pAr'], { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: .1, ease: 'expo.out', delay: first ? .65 : .3 });
+      io && io.disconnect();
+      io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } }), { root: proj, rootMargin: '0px 0px -8% 0px' });
+      $$('.pimg', gal).forEach(el => { el.classList.add('pre'); io.observe(el); });
+    }
+  }
+  function closeProject() {
+    if (!proj.classList.contains('is-open')) return;
+    proj.classList.remove('is-open'); proj.setAttribute('aria-hidden', 'true');
+    lenis && lenis.start(); document.documentElement.style.overflow = '';
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    const i = h.startsWith('project-') ? PROJECTS.findIndex(p => p.slug === h.slice(8)) : -1;
+    if (i > -1) openProject(i); else { closeLb(); closeProject(); }
+  }
+  addEventListener('hashchange', route);
+  $('#pBack').onclick = () => { location.hash = 'work'; };
+  $('#pNext').onclick = () => { location.hash = 'project-' + PROJECTS[(cur + 1) % PROJECTS.length].slug; };
+  if (window.gsap && !reduce) proj.addEventListener('scroll', () => gsap.set('#pCover', { yPercent: Math.min(proj.scrollTop / innerHeight, 1) * 18 }), { passive: true });
+
+  /* ---------- lightbox ---------- */
+  const lb = $('#lb'), lbImg = $('#lbImg'); let lk = 0;
+  function showLb(k, dir = 0) {
+    const p = PROJECTS[cur], arr = allImgs(p); lk = (k + arr.length) % arr.length;
+    lbImg.src = pimg(p, arr[lk][0]); lbImg.alt = `${p.name}, photo ${lk + 1}`;
+    $('#lbTitle').textContent = p.name; $('#lbCount').textContent = `${pad(lk + 1)} / ${pad(arr.length)}`;
+    if (window.gsap && !reduce) gsap.fromTo(lbImg, { x: dir * 80, opacity: 0 }, { x: 0, opacity: 1, duration: .8, ease: 'expo.out' });
+  }
+  function openLb(k) { showLb(k); lb.classList.add('is-open'); lb.setAttribute('aria-hidden', 'false'); }
+  function closeLb() { lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); }
+  gal.addEventListener('click', e => { const b = e.target.closest('.pimg'); if (b) openLb(+b.dataset.k); });
+  $('.phero').addEventListener('click', () => openLb(0));
+  $('#lbClose').onclick = closeLb;
+  $('#lbNext').onclick = () => showLb(lk + 1, 1);
+  $('#lbPrev').onclick = () => showLb(lk - 1, -1);
+  let sx = null;
+  $('#lbStage').addEventListener('pointerdown', e => { sx = e.clientX; });
+  $('#lbStage').addEventListener('pointerup', e => { if (sx === null) return; const d = e.clientX - sx; sx = null;
+    if (Math.abs(d) > 50) showLb(lk + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); else if (e.target === $('#lbStage')) closeLb(); });
+
+  /* ---------- menu ---------- */
+  const menu = $('#menu'), media = $('.menu-media');
+  $$('.menu-list a').forEach((a, i) => {
+    const im = new Image(); im.src = a.dataset.img; im.alt = ''; if (i === 0) im.classList.add('is-on'); media.appendChild(im);
+    a.addEventListener('mouseenter', () => $$('img', media).forEach((x, j) => x.classList.toggle('is-on', j === i)));
+    a.addEventListener('click', () => closeMenu());
+  });
+  function openMenu() {
+    menu.classList.add('is-open'); menu.setAttribute('aria-hidden', 'false'); $('#menuOpen').setAttribute('aria-expanded', 'true');
+    lenis && lenis.stop();
+    if (G) gsap.fromTo('.menu-list a', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: .07, duration: 1.1, ease: 'expo.out', delay: .3 });
+  }
+  function closeMenu() {
+    menu.classList.remove('is-open'); menu.setAttribute('aria-hidden', 'true'); $('#menuOpen').setAttribute('aria-expanded', 'false');
+    lenis && lenis.start();
+  }
+  $('#menuOpen').onclick = openMenu; $('#menuClose').onclick = closeMenu;
+  addEventListener('keydown', e => {
+    if (lb.classList.contains('is-open')) {
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') showLb(lk + 1, 1);
+      if (e.key === 'ArrowLeft') showLb(lk - 1, -1);
+      return;
+    }
+    if (e.key === 'Escape') { closeMenu(); if (proj.classList.contains('is-open')) location.hash = 'work'; }
+  });
+
+  /* ---------- accordion ---------- */
+  $$('#qList .q').forEach(q => q.querySelector('button').addEventListener('click', () => {
+    const open = !q.classList.contains('is-open');
+    $$('#qList .q').forEach(o => { o.classList.remove('is-open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    if (open) { q.classList.add('is-open'); q.querySelector('button').setAttribute('aria-expanded', 'true'); }
+  }));
+
+  /* ---------- copy ---------- */
+  $$('.copy').forEach(b => b.addEventListener('click', () => {
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; setTimeout(() => b.textContent = 'Copy', 1600); };
+    try { navigator.clipboard.writeText(b.dataset.copy).then(done, fallback); } catch (e) { fallback(); }
+  }));
+
+  /* ---------- form ---------- */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name').value.trim(), contact = $('#f-phone').value.trim();
+    if (!name || !contact) { $('#formErr').hidden = false; return; }
+    const f = $('#form');
+    f.innerHTML = `<div class="form-done"><span class="eyebrow">Request noted</span><p class="h3">Thank you, ${name.replace(/[<>&"]/g, '')}.</p><p>This preview is not connected to an inbox yet, so nothing has been sent. To reach the studio today, write to info@nad-sa.co or call +966 59 180 8324.</p></div>`;
+    if (G) gsap.from(f.children, { y: 30, opacity: 0, duration: 1, ease: 'expo.out' });
+  });
+
+  /* ---------- smooth anchor ---------- */
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); const t = id === '#top' ? document.body : $(id);
+    if (!t) return; e.preventDefault();
+    lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.6 }) : t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
+  if (!G) { route(); return; }
+
+  /* ================= MOTION ================= */
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: .95 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* loader */
+  const logoSVG = $('.logo svg').outerHTML;
+  const loader = document.createElement('div');
+  loader.className = 'loader';
+  loader.innerHTML = `<div class="loader-logo">${logoSVG}</div><span class="loader-tag">A Real Estate Project House</span><span class="loader-count">0</span><span class="loader-bar"></span>`;
+  document.body.appendChild(loader);
+  lenis && lenis.stop();
+  const cnt = { v: 0 };
+  const tl = gsap.timeline({ onComplete: () => { loader.remove(); lenis && lenis.start(); ScrollTrigger.refresh(); } });
+  tl.from('.loader-logo svg', { yPercent: 105, duration: 1.1, ease: 'expo.out' })
+    .to(cnt, { v: 100, duration: 1.5, ease: 'power2.inOut', onUpdate: () => $('.loader-count', loader).textContent = Math.round(cnt.v) }, 0)
+    .to('.loader-bar', { scaleX: 1, duration: 1.5, ease: 'power2.inOut' }, 0)
+    .to('.loader-logo svg', { yPercent: -105, duration: .8, ease: 'expo.in' }, 1.5)
+    .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, 1.9)
+    .from('.hero-media img', { scale: 1.3, duration: 2.4, ease: 'expo.out' }, 1.95)
+    .from('.hero .line-in', { yPercent: 115, duration: 1.4, stagger: .12, ease: 'expo.out' }, 2.15)
+    .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out' }, 2.4)
+    .from('.nav', { yPercent: -100, opacity: 0, duration: 1.2, ease: 'expo.out' }, 2.4);
+  gsap.set(loader, { clipPath: 'inset(0 0 0% 0)' });
+
+  /* hero scroll parallax + mouse drift */
+  gsap.to('.hero-media img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero-inner', { yPercent: 18, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  if (fine) {
+    const hx = gsap.quickTo('.hero-media', 'x', { duration: 1.6, ease: 'power3' }), hy = gsap.quickTo('.hero-media', 'y', { duration: 1.6, ease: 'power3' });
+    $('.hero').addEventListener('mousemove', e => { hx((e.clientX / innerWidth - .5) * -26); hy((e.clientY / innerHeight - .5) * -18); });
+  }
+
+  /* progress + nav */
+  gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: s => $('#nav').classList.toggle('is-hidden', s.direction === 1 && s.scroll() > 300) });
+
+  /* marquee velocity skew */
+  const skew = gsap.quickTo('.marquee-inner', 'skewX', { duration: .6, ease: 'power3' });
+  ScrollTrigger.create({ onUpdate: s => skew(gsap.utils.clamp(-12, 12, s.getVelocity() / -250)) });
+  ScrollTrigger.addEventListener('scrollEnd', () => skew(0));
+
+  /* line reveals (outside hero) */
+  $$('[data-lines]').forEach(el => { if (el.closest('.hero')) return;
+    gsap.from($$('.line-in', el), { yPercent: 115, duration: 1.4, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }); });
+
+  /* generic reveals */
+  $$('[data-reveal]').forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }));
+
+  /* image curtain reveals */
+  $$('[data-img-reveal]').forEach(el => {
+    gsap.fromTo(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    gsap.from($('img', el), { scale: 1.35, duration: 2.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+  });
+  $$('[data-parallax]').forEach(img => gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('[data-parallax]').forEach(img => { img.style.height = '116%'; img.style.marginTop = '-8%'; });
+
+  /* manifesto words colour in */
+  $$('[data-words]').forEach(el => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+    gsap.fromTo($$('.w', el), { opacity: .16 }, { opacity: 1, stagger: .05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  });
+
+  /* capabilities: horizontal pin on desktop */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const sec = $('.caps'), track = $('.caps-track');
+    sec.classList.add('is-pinned');
+    const dist = () => track.scrollWidth - innerWidth;
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+    gsap.to('.caps-bar i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), scrub: true } });
+    $$('[data-hparallax]').forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.cap'), containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }));
+    $$('.cap').forEach(c => gsap.from($$('.cap-num, h3, p, .tags', c), { x: 80, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left 75%', once: true } }));
+    return () => sec.classList.remove('is-pinned');
+  });
+
+  /* method path draws on scroll */
+  const path = $('#methodPath');
+  if (path) {
+    const len = path.getTotalLength();
+    gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(path, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.method-body', start: 'top 75%', end: 'bottom 60%', scrub: 1 } });
+  }
+  $$('.step-dot').forEach(d => gsap.from(d, { scale: 0, duration: .9, ease: 'back.out(3)', scrollTrigger: { trigger: d, start: 'top 80%', once: true } }));
+
+  /* journal image scrub */
+  gsap.fromTo('[data-scrub-scale]', { scale: 1.22 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.journal', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* counters */
+  $$('[data-count]').forEach(el => {
+    const to = +el.dataset.count, from = +el.dataset.from, suf = el.dataset.suffix || '';
+    ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => {
+      const o = { v: from }; gsap.to(o, { v: to, duration: 2.2, ease: 'power3.out', onUpdate: () => el.textContent = Math.round(o.v) + suf });
+    } });
+  });
+
+  /* footer logo rise */
+  gsap.from('.footer-logo svg', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  /* work hover preview */
+  if (fine) {
+    const px = gsap.quickTo(preview, 'x', { duration: .7, ease: 'power3' }), py = gsap.quickTo(preview, 'y', { duration: .7, ease: 'power3' });
+    addEventListener('mousemove', e => { px(e.clientX); py(e.clientY); });
+    $$('.work-row').forEach(r => {
+      r.addEventListener('mouseenter', () => { $$('img', preview).forEach(im => im.classList.toggle('is-on', im.dataset.i === r.dataset.i)); gsap.to(preview, { opacity: 1, scale: 1, rotate: gsap.utils.random(-4, 4), duration: .7, ease: 'expo.out' }); });
+      r.addEventListener('mouseleave', () => gsap.to(preview, { opacity: 0, scale: .6, duration: .5, ease: 'expo.out' }));
+    });
+  }
+
+  /* cursor + magnetic */
+  if (fine) {
+    document.documentElement.classList.add('has-cursor');
+    const c = $('.cursor'), ring = $('.cursor-ring');
+    const cx = gsap.quickTo(c, 'x', { duration: .12 }), cy = gsap.quickTo(c, 'y', { duration: .12 });
+    const rx = gsap.quickTo(ring, 'x', { duration: .55, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .55, ease: 'power3' });
+    addEventListener('mousemove', e => { cx(e.clientX); cy(e.clientY); rx(e.clientX); ry(e.clientY); });
+    document.addEventListener('mouseover', e => {
+      const t = e.target.closest('[data-cursor], a, button, input, select, textarea');
+      ring.classList.toggle('is-view', !!(t && t.dataset.cursor === 'view'));
+      ring.classList.toggle('is-link', !!(t && t.dataset.cursor !== 'view'));
+    });
+    $$('[data-magnetic]').forEach(m => {
+      const mx = gsap.quickTo(m, 'x', { duration: .6, ease: 'elastic.out(1,.4)' }), my = gsap.quickTo(m, 'y', { duration: .6, ease: 'elastic.out(1,.4)' });
+      m.addEventListener('mousemove', e => { const b = m.getBoundingClientRect(); mx((e.clientX - b.left - b.width / 2) * .35); my((e.clientY - b.top - b.height / 2) * .35); });
+      m.addEventListener('mouseleave', () => { mx(0); my(0); });
+    });
+  }
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  route();
+})();
+</script>
+</body>
+</html>
